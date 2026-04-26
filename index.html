@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayushi's Wanderlust · Travel Diaries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #1C1008;
+      --espresso-mid: #2a1a0a;
+      --gold: #B8934A;
+      --gold-hover: #a07d3a;
+      --vermillion: #C94B30;
+      --vermillion-hover: #b03d25;
+      --atlas: #1A4040;
+      --atlas-hover: #123030;
+      --cream: #F5EDD8;
+      --cream-bg: #faf7f1;
+      --dark: #1a1008;
+      --text: #444;
+      --muted: #888;
+      --border: #e0d8cc;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    h1, h2, h3, h4 {
+      font-family: 'Lora', serif;
+    }
+
+    /* ── PROMO BAR ── */
+    .promo-bar {
+      background: var(--espresso);
+      color: var(--cream);
+      text-align: center;
+      padding: 0.6rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      font-family: 'Poppins', sans-serif;
+    }
+    .promo-bar a {
+      background: var(--gold);
+      color: var(--espresso);
+      padding: 0.25rem 0.9rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 1px;
+      transition: background 0.2s;
+    }
+    .promo-bar a:hover { background: var(--gold-hover); }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(28,16,8,0.07);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--espresso);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      border: 1px solid var(--gold);
+    }
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .nav-logo-text .brand-name {
+      font-family: 'Lora', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--espresso);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo-text .brand-sub {
+      font-size: 0.55rem;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 0.25rem;
+    }
+    .nav-menu > li { position: relative; }
+    .nav-menu > li > a {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      padding: 0.5rem 0.75rem;
+      display: block;
+      transition: color 0.2s;
+    }
+    .nav-menu > li > a:hover { color: var(--gold); }
+    .nav-menu .has-drop > a::after { content: ' ▾'; font-size: 0.6rem; }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .nav-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--espresso);
+      font-size: 1rem;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .nav-icon:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 480px;
+      overflow: hidden;
+    }
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(28,16,8,0.2) 0%, rgba(28,16,8,0.55) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 2.5rem 3rem;
+    }
+    .hero-card {
+      background: rgba(245,237,216,0.96);
+      backdrop-filter: blur(6px);
+      padding: 1.5rem 2rem;
+      max-width: 480px;
+      border-left: 3px solid var(--gold);
+    }
+    .hero-card h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--espresso);
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+    .hero-card p {
+      font-size: 0.88rem;
+      color: #555;
+      margin-bottom: 1rem;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.5rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 1px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-accent { background: var(--vermillion); color: #fff; }
+    .btn-accent:hover { background: var(--vermillion-hover); }
+    .btn-gold { background: var(--gold); color: var(--espresso); }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-outline-dark { background: transparent; border: 1.5px solid var(--espresso); color: var(--espresso); }
+    .btn-outline-dark:hover { background: var(--espresso); color: var(--cream); }
+    .btn-outline-gold { background: transparent; border: 1.5px solid var(--gold); color: var(--gold); }
+    .btn-outline-gold:hover { background: var(--gold); color: var(--espresso); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ── SECTION HEADERS ── */
+    .section-head {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+    .section-head h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--espresso);
+      letter-spacing: 0.01em;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.65rem;
+    }
+    .section-head h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+    }
+    .section-head p {
+      color: var(--muted);
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    /* ── ABOUT + FEATURED ON ── */
+    .about-strip {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .about-text h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 1rem;
+      position: relative;
+      padding-bottom: 0.75rem;
+    }
+    .about-text h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 36px; height: 2px;
+      background: var(--gold);
+    }
+    .about-text p {
+      font-size: 0.92rem;
+      line-height: 1.85;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+    }
+    .about-img-badge {
+      position: absolute;
+      bottom: -1rem;
+      left: -1rem;
+      background: var(--gold);
+      color: var(--espresso);
+      padding: 0.75rem 1.25rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .featured-on h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.75rem;
+    }
+    .featured-on h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 36px; height: 2px;
+      background: var(--gold);
+    }
+    .media-logos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .media-logo {
+      border: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--espresso);
+      letter-spacing: 0.03em;
+      transition: border-color 0.2s, color 0.2s;
+      font-family: 'Lora', serif;
+    }
+    .media-logo:hover { border-color: var(--gold); color: var(--gold); }
+    .media-logo.bbc { font-size: 1.1rem; font-weight: 900; }
+    .media-logo.forbes { font-style: italic; font-size: 1.1rem; }
+    .media-logo.ted { color: #e62b1e; font-size: 1.1rem; font-weight: 900; }
+    .media-logo.cosmo { font-size: 0.7rem; letter-spacing: 0.15em; font-family: 'Poppins', sans-serif; }
+
+    /* ── WHAT ARE YOU LOOKING FOR ── */
+    .looking-for {
+      background: var(--cream-bg);
+      padding: 3.5rem 0;
+    }
+    .looking-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.85rem;
+    }
+    .looking-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .looking-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .looking-card:hover img { transform: scale(1.07); }
+    .looking-card-label {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,16,8,0.78) 0%, rgba(28,16,8,0.08) 60%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0.85rem 0.5rem;
+      text-align: center;
+    }
+    .looking-card-label span {
+      color: var(--cream);
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.3;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ── BLOG CARDS ── */
+    .blog-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .blog-card:hover {
+      box-shadow: 0 6px 28px rgba(28,16,8,0.1);
+      transform: translateY(-3px);
+    }
+    .blog-card-img {
+      position: relative;
+      overflow: hidden;
+    }
+    .blog-card-img img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .blog-card:hover .blog-card-img img { transform: scale(1.05); }
+    .blog-card-cat {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: var(--vermillion);
+      color: #fff;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      font-family: 'Poppins', sans-serif;
+    }
+    .blog-card-body {
+      padding: 1.1rem 1.25rem 1.35rem;
+    }
+    .blog-card-meta {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      font-family: 'Poppins', sans-serif;
+    }
+    .blog-card-meta span { color: var(--gold); margin-right: 0.3rem; }
+    .blog-card-title {
+      font-family: 'Lora', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--espresso);
+      line-height: 1.45;
+      margin-bottom: 0.6rem;
+      transition: color 0.2s;
+    }
+    .blog-card:hover .blog-card-title { color: var(--gold); }
+    .blog-card-excerpt {
+      font-size: 0.85rem;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      font-family: 'Poppins', sans-serif;
+    }
+    .read-more {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: gap 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .read-more:hover { gap: 0.6rem; }
+    .read-more::after { content: '→'; }
+
+    /* ── FAVOURITES ── */
+    .favourites { padding: 3.5rem 0; }
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* ── WHERE TO GO ── */
+    .where-to-go {
+      background: var(--cream-bg);
+      padding: 3.5rem 0;
+    }
+    .region-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+    .region-tab {
+      padding: 0.45rem 1.1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #fff;
+      font-family: 'Poppins', sans-serif;
+    }
+    .region-tab:hover, .region-tab.active {
+      background: var(--vermillion);
+      border-color: var(--vermillion);
+      color: #fff;
+    }
+
+    /* ── LATEST POSTS ── */
+    .latest-posts { padding: 3.5rem 0; }
+    .featured-post {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .featured-post .blog-card-img img { height: 320px; }
+    .featured-post .blog-card-body { padding: 1.5rem; }
+    .featured-post .blog-card-title { font-size: 1.2rem; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: var(--atlas);
+      padding: 3.5rem 0;
+      text-align: center;
+    }
+    .newsletter h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+    .newsletter p {
+      color: rgba(245,237,216,0.75);
+      margin-bottom: 1.75rem;
+      font-size: 0.9rem;
+    }
+    .newsletter-form {
+      display: flex;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .newsletter-form input {
+      flex: 1;
+      padding: 0.9rem 1.25rem;
+      border: none;
+      outline: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      color: var(--espresso);
+      background: var(--cream);
+    }
+    .newsletter-form button {
+      padding: 0.9rem 1.75rem;
+      background: var(--gold);
+      color: var(--espresso);
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .newsletter-form button:hover { background: var(--gold-hover); }
+
+    /* ── TRAVEL INSPIRATION BANNER ── */
+    .insp-banner {
+      position: relative;
+      height: 260px;
+      overflow: hidden;
+    }
+    .insp-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+    .insp-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28,16,8,0.52);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .insp-banner-overlay h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--cream);
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--espresso);
+      color: #ccc;
+      padding: 3rem 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(184,147,74,0.2);
+    }
+    .footer-brand .logo-text {
+      font-family: 'Lora', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+    .footer-brand .logo-sub {
+      font-size: 0.55rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(184,147,74,0.6);
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 1rem;
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      line-height: 1.75;
+      color: rgba(245,237,216,0.45);
+      margin-bottom: 1.25rem;
+      font-family: 'Poppins', sans-serif;
+    }
+    .social-row { display: flex; gap: 0.6rem; }
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: opacity 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .social-btn.ig { background: #e1306c; color: #fff; }
+    .social-btn.fb { background: #3b5998; color: #fff; }
+    .social-btn.tw { background: #1da1f2; color: #fff; }
+    .social-btn.yt { background: #ff0000; color: #fff; }
+    .social-btn.pi { background: #bd081c; color: #fff; }
+    .social-btn:hover { opacity: 0.8; }
+
+    .footer-col h4 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1.5px solid var(--gold);
+      display: inline-block;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.5rem; }
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: rgba(245,237,216,0.45);
+      transition: color 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      padding: 1.1rem 0;
+      text-align: center;
+      font-size: 0.75rem;
+      color: rgba(245,237,216,0.3);
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.05em;
+    }
+    .footer-bottom span { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .looking-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .featured-post { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .three-grid { grid-template-columns: 1fr; }
+      .looking-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { height: 300px; }
+      .hero-card { display: none; }
+      .nav-menu { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PROMO BAR -->
+  <div class="promo-bar">
+    <span>✦ EST. 2025 · WANDERING THE WORLD, ONE STORY AT A TIME</span>
+    <a href="#latest">New Stories</a>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">✦</div>
+        <div class="nav-logo-text">
+          <span class="brand-name">Ayushi's Wanderlust</span>
+          <span class="brand-sub">Travel Diaries</span>
+        </div>
+      </a>
+      <ul class="nav-menu">
+        <li class="has-drop"><a href="#">Destinations</a></li>
+        <li class="has-drop"><a href="#">Things To Do</a></li>
+        <li class="has-drop"><a href="#">Planning</a></li>
+        <li class="has-drop"><a href="#">Travel Guides</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="nav-icon" title="Search">⌕</div>
+        <div class="nav-icon" title="Instagram">◎</div>
+        <div class="nav-icon" title="Pinterest">◉</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <img
+      src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1600&q=80"
+      alt="Mountain landscape"
+      class="hero-img"
+    />
+    <div class="hero-overlay">
+      <div class="hero-card">
+        <h2>Intimate Stories from the Road Less Travelled</h2>
+        <p>Personal travel diaries, honest guides, and the places that change you — told the way Ayushi sees them.</p>
+        <a href="#latest" class="btn btn-accent">Read the Diaries</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT + FEATURED ON -->
+  <div class="about-strip">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:3.5rem; align-items:start;">
+
+        <!-- LEFT: About -->
+        <div>
+          <div class="about-text" style="margin-bottom:1.75rem;">
+            <h2>About Ayushi's Wanderlust</h2>
+            <p>
+              Ayushi's Wanderlust is a personal travel journal where vintage cartographic soul meets modern editorial design. Built on contrast — bold serif headlines, warm gold accents, and old-world compass marks anchoring present-tense stories.
+            </p>
+            <p>
+              It is intimate, curious, and unhurried. Ayushi speaks — not a travel brand, but a solo traveller with stories worth telling, from the medinas of Morocco to the snow-quiet valleys of the Alps.
+            </p>
+            <a href="#" class="btn btn-accent">Read More About Ayushi</a>
+          </div>
+          <div class="about-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=700&q=80"
+              alt="Ayushi travelling"
+            />
+            <div class="about-img-badge">Est. 2025 · Solo Traveller</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Featured On -->
+        <div class="featured-on">
+          <h2>Featured On</h2>
+          <div class="media-logos">
+            <div class="media-logo bbc">BBC</div>
+            <div class="media-logo forbes">Forbes</div>
+            <div class="media-logo ted">TED</div>
+            <div class="media-logo">Condé Nast Traveller</div>
+            <div class="media-logo cosmo">COSMOPOLITAN</div>
+            <div class="media-logo">Lonely Planet</div>
+          </div>
+          <div style="margin-top:1.75rem;">
+            <img
+              src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=700&q=80"
+              alt="On the road"
+              style="width:100%; height:220px; object-fit:cover;"
+            />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT ARE YOU LOOKING FOR? -->
+  <section class="looking-for">
+    <div class="container">
+      <div class="section-head">
+        <h2>What Are You Looking For?</h2>
+        <p>Browse by travel style and find the story that suits you</p>
+      </div>
+      <div class="looking-grid">
+        <div class="looking-card">
+          <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=500&q=80" alt="Adventure" />
+          <div class="looking-card-label"><span>Adventure</span></div>
+        </div>
+        <div class="looking-card">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80" alt="Beaches" />
+          <div class="looking-card-label"><span>Beaches</span></div>
+        </div>
+        <div class="looking-card">
+          <img src="https://images.unsplash.com/photo-1480796927426-f609979314bd?w=500&q=80" alt="City Breaks" />
+          <div class="looking-card-label"><span>City Breaks</span></div>
+        </div>
+        <div class="looking-card">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80" alt="Food & Drink" />
+          <div class="looking-card-label"><span>Food &amp; Culture</span></div>
+        </div>
+        <div class="looking-card">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&q=80" alt="Road Trips" />
+          <div class="looking-card-label"><span>Road Trips</span></div>
+        </div>
+        <div class="looking-card">
+          <img src="https://images.unsplash.com/photo-1622396636134-f1e5f7c61b74?w=500&q=80" alt="Luxury Travel" />
+          <div class="looking-card-label"><span>Luxury Travel</span></div>
+        </div>
+        <div class="looking-card">
+          <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=500&q=80" alt="Solo Travel" />
+          <div class="looking-card-label"><span>Solo Travel</span></div>
+        </div>
+        <div class="looking-card">
+          <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=500&q=80" alt="Hidden Gems" />
+          <div class="looking-card-label"><span>Hidden Gems</span></div>
+        </div>
+        <div class="looking-card">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500&q=80" alt="Hiking" />
+          <div class="looking-card-label"><span>Hiking &amp; Trekking</span></div>
+        </div>
+        <div class="looking-card">
+          <img src="https://images.unsplash.com/photo-1498307833015-e7b400441eb8?w=500&q=80" alt="Budget Travel" />
+          <div class="looking-card-label"><span>Budget Travel</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR FAVOURITES -->
+  <section class="favourites">
+    <div class="container">
+      <div class="section-head">
+        <h2>My Favourites</h2>
+        <p>The stories I keep coming back to — and think you will too</p>
+      </div>
+      <div class="three-grid">
+
+        <a href="#" class="blog-card">
+          <div class="blog-card-img">
+            <img src="https://images.unsplash.com/photo-1528702748617-c64d49f918af?w=700&q=80" alt="Kyoto" />
+            <span class="blog-card-cat">Japan</span>
+          </div>
+          <div class="blog-card-body">
+            <p class="blog-card-meta"><span>Asia</span> · Nov 2024 · 8 min read</p>
+            <h3 class="blog-card-title">The Hidden Temples of Kyoto Nobody Tells You About</h3>
+            <p class="blog-card-excerpt">Beyond Fushimi Inari, Kyoto holds dozens of temples that most visitors never find. Here's exactly where I went instead.</p>
+            <span class="read-more">Read More</span>
+          </div>
+        </a>
+
+        <a href="#" class="blog-card">
+          <div class="blog-card-img">
+            <img src="https://images.unsplash.com/photo-1539020140153-e479b8e51c69?w=700&q=80" alt="Morocco" />
+            <span class="blog-card-cat">Africa</span>
+          </div>
+          <div class="blog-card-body">
+            <p class="blog-card-meta"><span>Africa</span> · Feb 2025 · 10 min read</p>
+            <h3 class="blog-card-title">Morocco in Winter: Getting Lost Was the Point</h3>
+            <p class="blog-card-excerpt">The medina at dawn smelled of bread and cold stone. Blue shadows pooled between archways, and the first call to prayer echoed from minarets I couldn't yet see.</p>
+            <span class="read-more">Read More</span>
+          </div>
+        </a>
+
+        <a href="#" class="blog-card">
+          <div class="blog-card-img">
+            <img src="https://images.unsplash.com/photo-1525874684015-58379d421a52?w=700&q=80" alt="Santorini" />
+            <span class="blog-card-cat">Europe</span>
+          </div>
+          <div class="blog-card-body">
+            <p class="blog-card-meta"><span>Europe</span> · Sep 2024 · 7 min read</p>
+            <h3 class="blog-card-title">Santorini Without the Crowds: An Honest Account</h3>
+            <p class="blog-card-excerpt">Yes, it lives up to the hype — but only if you go at the right time, stay in the right place, and resist the Instagram spots.</p>
+            <span class="read-more">Read More</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHERE WOULD YOU LIKE TO GO? -->
+  <section class="where-to-go">
+    <div class="container">
+      <div class="section-head">
+        <h2>Where Would You Like To Go?</h2>
+        <p>Pick a region and start planning your next journey</p>
+      </div>
+      <div class="region-tabs">
+        <button class="region-tab active">All</button>
+        <button class="region-tab">Europe</button>
+        <button class="region-tab">Asia</button>
+        <button class="region-tab">Africa</button>
+        <button class="region-tab">Americas</button>
+        <button class="region-tab">Middle East</button>
+        <button class="region-tab">Oceania</button>
+      </div>
+      <div class="three-grid">
+
+        <a href="#" class="blog-card">
+          <div class="blog-card-img">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80" alt="Switzerland" />
+            <span class="blog-card-cat">Europe</span>
+          </div>
+          <div class="blog-card-body">
+            <p class="blog-card-meta"><span>Europe</span> · Jan 2024</p>
+            <h3 class="blog-card-title">Switzerland in Winter: A Complete Solo Travel Guide</h3>
+            <p class="blog-card-excerpt">Snow-covered peaks, cosy fondue, and train journeys through fairytale landscapes.</p>
+            <span class="read-more">Read More</span>
+          </div>
+        </a>
+
+        <a href="#" class="blog-card">
+          <div class="blog-card-img">
+            <img src="https://images.unsplash.com/photo-1598935898639-81586f7d2129?w=700&q=80" alt="Bali" />
+            <span class="blog-card-cat">Asia</span>
+          </div>
+          <div class="blog-card-body">
+            <p class="blog-card-meta"><span>Asia</span> · Mar 2024</p>
+            <h3 class="blog-card-title">Bali Beyond the Mainstream: Real Villages, Real Culture</h3>
+            <p class="blog-card-excerpt">Skip Kuta and Seminyak — the real Bali is in the highlands, rice paddies and temple ceremonies.</p>
+            <span class="read-more">Read More</span>
+          </div>
+        </a>
+
+        <a href="#" class="blog-card">
+          <div class="blog-card-img">
+            <img src="https://images.unsplash.com/photo-1489493585363-d69421e0edd3?w=700&q=80" alt="Iceland" />
+            <span class="blog-card-cat">Europe</span>
+          </div>
+          <div class="blog-card-body">
+            <p class="blog-card-meta"><span>Europe</span> · Dec 2023</p>
+            <h3 class="blog-card-title">Iceland Ring Road: 10 Days, Every Highlight</h3>
+            <p class="blog-card-excerpt">Waterfalls, geysers, northern lights and the most dramatic road trip of my life.</p>
+            <span class="read-more">Read More</span>
+          </div>
+        </a>
+
+      </div>
+      <div style="text-align:center; margin-top:2rem;">
+        <a href="#" class="btn btn-outline-dark">View All Destinations</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSPIRATION BANNER -->
+  <div class="insp-banner">
+    <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1600&q=80" alt="Patagonia" />
+    <div class="insp-banner-overlay">
+      <h3>Not All Who Wander Are Lost</h3>
+      <a href="#newsletter" class="btn btn-gold">Join the Journey →</a>
+    </div>
+  </div>
+
+  <!-- LATEST POSTS -->
+  <section class="latest-posts" id="latest">
+    <div class="container">
+      <div class="section-head">
+        <h2>Latest from the Diary</h2>
+        <p>Fresh from the road — my most recent travel stories and guides</p>
+      </div>
+
+      <div class="featured-post blog-card" style="margin-bottom:1.5rem;">
+        <div class="blog-card-img">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&q=80" alt="Patagonia" />
+          <span class="blog-card-cat">South America</span>
+        </div>
+        <div class="blog-card-body">
+          <p class="blog-card-meta"><span>South America</span> · March 2025 · 12 min read</p>
+          <h3 class="blog-card-title" style="font-size:1.3rem;">Five Days on the W Trek, Patagonia: What No One Tells You</h3>
+          <p class="blog-card-excerpt">The brochures show sunshine and jagged granite peaks. They don't mention the 60 km/h wind that steals your trekking pole on day two, or the quiet euphoria that comes right after. I hiked Chile's most famous trail alone — here's the honest account.</p>
+          <a href="#" class="btn btn-accent" style="margin-top:0.5rem;">Read the Full Story</a>
+        </div>
+      </div>
+
+      <div class="three-grid">
+
+        <a href="#" class="blog-card">
+          <div class="blog-card-img">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Tokyo Food" />
+            <span class="blog-card-cat">Japan</span>
+          </div>
+          <div class="blog-card-body">
+            <p class="blog-card-meta"><span>Asia</span> · Feb 2025 · 6 min read</p>
+            <h3 class="blog-card-title">Tokyo Street Food: 20 Dishes That Changed the Way I Eat</h3>
+            <p class="blog-card-excerpt">From ramen alleys at midnight to tamagoyaki at Tsukiji — Tokyo fed me better than any city on earth.</p>
+            <span class="read-more">Read More</span>
+          </div>
+        </a>
+
+        <a href="#" class="blog-card">
+          <div class="blog-card-img">
+            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=700&q=80" alt="Packing" />
+            <span class="blog-card-cat">Tips</span>
+          </div>
+          <div class="blog-card-body">
+            <p class="blog-card-meta"><span>Travel Tips</span> · Jan 2025 · 5 min read</p>
+            <h3 class="blog-card-title">How I Travel Carry-On Only (And How You Can Too)</h3>
+            <p class="blog-card-excerpt">After years on the road, here's exactly what's in my bag — and what I stopped packing long ago.</p>
+            <span class="read-more">Read More</span>
+          </div>
+        </a>
+
+        <a href="#" class="blog-card">
+          <div class="blog-card-img">
+            <img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=700&q=80" alt="Amalfi" />
+            <span class="blog-card-cat">Europe</span>
+          </div>
+          <div class="blog-card-body">
+            <p class="blog-card-meta"><span>Europe</span> · Jan 2025 · 8 min read</p>
+            <h3 class="blog-card-title">The Amalfi Coast on a Budget: Is It Actually Possible?</h3>
+            <p class="blog-card-excerpt">Spoiler: yes — with the right ferry routes, trattoria picks and one very important timing trick.</p>
+            <span class="read-more">Read More</span>
+          </div>
+        </a>
+
+      </div>
+
+      <div style="text-align:center; margin-top:2.5rem;">
+        <a href="#" class="btn btn-outline-dark">View All Posts</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" id="newsletter">
+    <div class="container">
+      <h2>Join the Wanderlust Diary</h2>
+      <p>One email a month. A new story, a destination deep-dive, and the three things I actually packed. No spam, ever.</p>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" placeholder="your@email.com" />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-text">Ayushi's Wanderlust</div>
+          <div class="logo-sub">Travel Diaries · Est. 2025</div>
+          <p>A personal travel journal where vintage cartographic soul meets modern editorial design. Wandering the world, one story at a time.</p>
+          <div class="social-row">
+            <a href="#" class="social-btn ig">ig</a>
+            <a href="#" class="social-btn fb">fb</a>
+            <a href="#" class="social-btn tw">tw</a>
+            <a href="#" class="social-btn yt">yt</a>
+            <a href="#" class="social-btn pi">pt</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Destinations</h4>
+          <ul>
+            <li><a href="#">Europe</a></li>
+            <li><a href="#">Asia</a></li>
+            <li><a href="#">Africa</a></li>
+            <li><a href="#">Americas</a></li>
+            <li><a href="#">Middle East</a></li>
+            <li><a href="#">Oceania</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Topics</h4>
+          <ul>
+            <li><a href="#">Solo Travel</a></li>
+            <li><a href="#">Food &amp; Culture</a></li>
+            <li><a href="#">Hidden Gems</a></li>
+            <li><a href="#">Luxury</a></li>
+            <li><a href="#">Travel Tips</a></li>
+            <li><a href="#">Packing Lists</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Journal</h4>
+          <ul>
+            <li><a href="#">About Ayushi</a></li>
+            <li><a href="#">Work With Me</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 <span>Ayushi's Wanderlust</span>. All rights reserved. · Wandering the World, One Story at a Time.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.region-tab').forEach(tab => {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.region-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
